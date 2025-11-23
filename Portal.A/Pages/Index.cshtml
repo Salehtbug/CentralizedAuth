@@ -1,0 +1,17 @@
+﻿@page
+@model IndexModel
+
+<h2>Portal.@(Request.Host.Port == 7133 ? "A" : "B")</h2>
+<p>Authenticated: <b>@Model.IsAuth</b> (@Model.Name)</p>
+
+@if (Model.IsAuth)
+{
+    <form method="get" action="/account/logout">
+        <button type="submit">Logout</button>
+    </form>
+}
+else
+{
+    <a href="/account/login">Login</a>
+    <iframe src="/account/silent-login?returnUrl=/" style="display:none"></iframe>
+}
